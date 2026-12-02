@@ -1,4 +1,3 @@
-
 server:
   port: 9003
   shutdown: graceful
@@ -22,6 +21,15 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://keycloak:8080/realms/HarvestShare
+  cloud:
+    function:
+      definition: offerClaimed
+    stream:
+      bindings:
+        offerClaimed-in-0:
+          destination: offer-claimed
+          group: route-service
+
 
 management:
   endpoints:
